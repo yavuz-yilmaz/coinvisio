@@ -1,0 +1,15 @@
+name = "coinvisio-portfolio-worker"
+main = "src/app.js"
+compatibility_date = "2026-02-02"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[vars]
+CORS_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+CORS_AUTH_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterDO"]

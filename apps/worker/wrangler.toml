@@ -1,4 +1,4 @@
-name = "coinvisio-portfolio-worker"
+name = "coinvisio-local-worker"
 main = "src/app.js"
 compatibility_date = "2026-02-02"
 

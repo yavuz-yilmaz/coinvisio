@@ -1,4 +1,4 @@
-name: Verify portfolio
+name: CoinVisio checks
 on:
   push:
     branches: [main]

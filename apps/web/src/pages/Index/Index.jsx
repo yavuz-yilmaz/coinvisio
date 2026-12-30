@@ -910,7 +910,7 @@ const Index = () => {
                     <div className="flex justify-center gap-6 mb-8 text-[10px] items-center text-gray-500 uppercase font-mono-custom tracking-wider">
                         <a href="/demo" className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
                             <Mail size={12} />
-                            Portfolio demo
+                            Explore demo
                         </a>
                         <span className="text-gray-800">|</span>
                         <button onClick={() => openLegalModal('privacy')} className="hover:text-blue-400 transition-colors">{t('footer.privacy')}</button>

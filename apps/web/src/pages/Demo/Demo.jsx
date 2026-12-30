@@ -26,12 +26,12 @@ export default function Demo() {
   };
   return <div className="cv-demo">
     <aside className={`cv-sidebar ${mobile ? 'open' : ''}`}>
-      <Link to="/" className="cv-brand"><span><Layers size={24}/></span><div>CoinVisio <small>PORTFOLIO EDITION</small></div></Link>
+      <Link to="/" className="cv-brand"><span><Layers size={24}/></span><div>CoinVisio <small>MARKET INTELLIGENCE</small></div></Link>
       <div className="cv-nav-label">WORKSPACE</div>
       <nav>{nav.map(([label,Icon])=><button key={label} onClick={()=>show(label)} className={active===label?'active':''}><Icon size={19}/>{label}</button>)}</nav>
       <div className="cv-nav-label">ABOUT</div>
       <a className="cv-side-link" href="#method"><Brain size={18}/> Architecture</a>
-      <Link className="cv-side-link" to="/"><Globe size={18}/> Original landing</Link>
+      <Link className="cv-side-link" to="/"><Globe size={18}/> Home</Link>
       <div className="cv-sidebar-bottom"><ShieldCheck size={22}/><strong>Safe demo mode</strong><p>No external market feeds or API keys. Data is synthetic.</p></div>
     </aside>
     <main className="cv-main">
@@ -52,10 +52,10 @@ export default function Demo() {
         <div className="cv-panel cv-watch"><div className="cv-card-head"><div><h3>Watchlist</h3><p>Choose an asset to inspect</p></div><ChevronDown size={17}/></div><div className="cv-search"><Search size={15}/><input aria-label="Search assets" placeholder="Search assets" value={filter} onChange={e=>setFilter(e.target.value)}/></div><div>{filtered.map(a=><button key={a.symbol} className={`cv-asset-row ${selected.symbol===a.symbol?'active':''}`} onClick={()=>setSelected(a)}><span className="cv-row-name"><span className="cv-coin-icon" style={{color:a.color}}>{a.symbol[0]}</span><span><strong>{a.symbol}</strong><small>{a.name}</small></span></span><span className="cv-row-value"><strong>{usd(a.price)}</strong><Change value={a.change}/></span></button>)}</div></div>
       </section>
       <section className="cv-bottom-grid">
-        <div id="insights" className="cv-panel cv-insight"><div className="cv-card-head"><div><div className="cv-kicker"><Brain size={15}/> IRIS · SAMPLE SUMMARY</div><h3>From signals to context</h3></div><span className="cv-chip">Fixture</span></div><p>The sample dataset shows a mixed market with moderated volatility and an illustrative volume anomaly. The original analytics pipeline combines statistical indicators, model outputs, and retrieved context.</p><div id="method" className="cv-pipeline"><span>Data intake</span><GitBranch size={16}/><span>Feature engine</span><GitBranch size={16}/><span>AI summary</span></div></div>
+        <div id="insights" className="cv-panel cv-insight"><div className="cv-card-head"><div><div className="cv-kicker"><Brain size={15}/> IRIS · SAMPLE SUMMARY</div><h3>From signals to context</h3></div><span className="cv-chip">Fixture</span></div><p>The sample dataset shows a mixed market with moderated volatility and an illustrative volume anomaly. The analytics pipeline combines statistical indicators, model outputs, and retrieved context.</p><div id="method" className="cv-pipeline"><span>Data intake</span><GitBranch size={16}/><span>Feature engine</span><GitBranch size={16}/><span>AI summary</span></div></div>
         <div id="anomalies" className="cv-panel cv-activity"><div className="cv-card-head"><div><h3>Recent sample events</h3><p>Deterministic fixture, not trading signals</p></div><Activity size={20}/></div>{activity.map(a=><div className="cv-event" key={a.title}><i className={a.severity}/><div><strong>{a.title} <small>· {a.asset}</small></strong><p>{a.detail}</p></div><small>{a.time}</small></div>)}</div>
       </section>
-      <footer><CircleHelp size={14}/> Educational portfolio preview · No financial advice · No live account access</footer>
+      <footer><CircleHelp size={14}/> Educational demo · No financial advice · No live account access</footer>
     </main>
   </div>;
 }

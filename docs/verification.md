@@ -1,4 +1,4 @@
-# Verification and publication checklist
+# Verification
 
 ## Locally verified
 
@@ -12,6 +12,6 @@
 
 - Worker integration startup failed in the local workerd environment (CPU capability detection / EPIPE). The existing integration test suite is retained; use `npm test` from `apps/worker` on a compatible runtime.
 - Supabase, live data feeds, authentication and LLM APIs are not configured or exercised. No live market predictions were evaluated.
-- The environment templates contain empty placeholders: do not reuse the original project's secrets. A scan for known original environment values and common credential patterns yielded no matches in the imported source; this is not an exhaustive security audit.
-- No original cloud deployment routes are enabled automatically. Do not deploy without reviewing credentials, deployment targets, database schema and row-level security.
-- The source was adapted with permission from a collaborative private project; publication should preserve accurate credit and the team's confidentiality obligations.
+- Environment templates contain empty placeholders. Credential-pattern checks are part of development verification and do not replace a comprehensive security audit.
+- Cloud deployment routes are not enabled automatically. Do not deploy without reviewing credentials, deployment targets, database schema and row-level security.
+

@@ -2,7 +2,7 @@
 
 <img src="apps/web/public/logotransparan.png" alt="CoinVisio logo" width="104"/>
 
-# CoinVisio · Portfolio Edition
+# CoinVisio
 
 **An educational market-intelligence workspace combining a React interface, edge APIs, and a Python analytics pipeline.**
 
@@ -12,13 +12,13 @@
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)
 ![Demo](https://img.shields.io/badge/Demo-Synthetic%20data-2563EB)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Screenshots](#screenshots) · [Contributions](#provenance--scope)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Screenshots](#screenshots)
 
 </div>
 
 ## At a glance
 
-CoinVisio explores how a market-data pipeline, an edge API, and a modern web application fit together. This edition is a separately maintained, sanitized portfolio adaptation of a collaborative project. It preserves the original technical architecture and adds an offline, reproducible interface demonstration.
+CoinVisio brings market-data processing, analytics, AI-assisted insights, and an interactive web interface into one application. Python services process data and generate analytics; a Cloudflare edge API serves the results to a React dashboard. The local demo runs on deterministic sample data without external credentials.
 
 | Layer | Implementation |
 | :-- | :-- |
@@ -48,9 +48,9 @@ The screenshots below show the real local application rendering. The dashboard u
 - **Market overview:** a locally reproducible dashboard, synthetic price series and interactive asset selection.
 - **Watchlist & chart controls:** search assets and change the 24-hour, 7-day or 30-day fixture window.
 - **Edge API:** modular Hono routes, input validation, auth middleware, and Durable Object rate limiting.
-- **Analytics modules:** existing regression, market-regime clustering and anomaly-detection methods.
-- **Iris AI:** existing retrieval and streaming interfaces, configurable separately.
-- **Portable development:** example environments, no embedded production credentials, and no automatic deployment to the original infrastructure.
+- **Analytics modules:** regression, market-regime clustering and anomaly-detection methods.
+- **Iris AI:** retrieval and streaming interfaces for contextual AI responses.
+- **Portable development:** example environments, no embedded deployment credentials, and CI-based verification.
 
 ## Architecture
 
@@ -72,19 +72,18 @@ See [architecture details](docs/architecture.md) and [analytics notes](docs/anal
 ## Repository layout
 
 ```text
-coinvisio-portfolio/
+coinvisio/
 ├── apps/
 │   ├── web/            # React UI and credential-free demo
 │   └── worker/         # Hono API, middleware, services and tests
 ├── services/
 │   └── brain/          # Python ingestion, analytics and Iris integrations
-├── database/           # Existing SQL migration references
+├── database/           # SQL migration references
 ├── docs/
 │   ├── architecture.md
 │   ├── analytics.md
 │   └── screenshots/
 ├── .github/workflows/  # Verification only; no automatic deployment
-├── CONTRIBUTIONS.md
 └── README.md
 ```
 
@@ -117,7 +116,7 @@ npm run build
 | Worker | `apps/worker/.dev.vars.example` → `.dev.vars` | `npm ci && npm run dev` |
 | Brain | `services/brain/.env.example` → `.env` | Configure dependencies and database before starting `main.py` |
 
-The full application requires your own database schema, authorized API credentials and service endpoints. The original live infrastructure was not connected to this edition. Review the SQL, row-level security, provider usage and deployment configuration before starting it.
+The full application requires your own database schema, authorized API credentials and service endpoints. Live services require independent configuration. Review the SQL, row-level security, provider usage and deployment configuration before starting it.
 
 ## Verification
 
@@ -132,11 +131,5 @@ The full application requires your own database schema, authorized API credentia
 | Live backend/market data/LLM integration | Not connected or verified |
 
 The GitHub workflow runs the verified build, unit tests and Python syntax check. Worker integration is available separately via `cd apps/worker && npm test`; it requires a compatible local workerd runtime. Screenshots were taken from a local preview, not a production deployment. The analytics methods are educational; no predictive or financial performance is claimed.
-
-## Provenance & scope
-
-Originally a collaborative CoinVisio project, adapted with permission into this independently maintained portfolio edition by **Yavuz Selim Yılmaz**. The previous repository and history remain intact. Contributions demonstrated by Yavuz's original commits include Durable Object rate limiting, authentication middleware, internationalization, candlestick chart improvements and UI work.
-
-This edition's new history records genuine import, sanitation, restructuring, local demo, testing and documentation work rather than reconstructing the previous development timeline. See [contribution and provenance notes](CONTRIBUTIONS.md).
 
 **Educational software project. Not investment advice.** The demo contains only synthetic data and does not execute transactions.

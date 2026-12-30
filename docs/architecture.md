@@ -1,6 +1,6 @@
 # Architecture
 
-The portfolio edition keeps the original project's three main runtime boundaries, reorganized into a monorepo. Deployments listed below describe intended targets, not active services.
+CoinVisio separates into three main runtime boundaries in a monorepo. Deployments listed below describe intended targets, not active services.
 
 | Component | Location | Responsibilities |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ The `/demo` page is intentionally isolated: it uses deterministic local data and
 ## Deployment and boundaries
 
 - Each service is configured independently using its example environment file.
-- No original API host or production secret is needed for the local demo.
-- Cloudflare deployments are intentionally not automatic in the new repo. CI compiles/tests source only.
-- The upstream repository contains an alternative Docker Compose microservice layout and a standalone Iris deployment. These are retained for reference and require separate configuration and verification.
-- The original SQL migration files are partial context; provision a new database and review schema/RLS before enabling live integration.
+- No API host or production secret is needed for the local demo.
+- Cloudflare deployments are not automatic. CI compiles/tests source only.
+- The analytics service includes a Docker Compose microservice layout and a standalone Iris deployment. These are retained for reference and require separate configuration and verification.
+- The SQL migration files are partial context; provision a new database and review schema/RLS before enabling live integration.

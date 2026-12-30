@@ -1,4 +1,4 @@
-> Historical source-project documentation retained for context; statements about deployments, benchmarks and scaling are not independently validated for this portfolio edition. See [current architecture](architecture.md).
+> Design notes. Deployment targets and performance claims are not independently verified. See [architecture](architecture.md).
 
 # CoinVisio Architecture Technical Analysis
 

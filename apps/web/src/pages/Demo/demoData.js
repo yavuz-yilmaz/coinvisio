@@ -1,4 +1,4 @@
-// Deterministic synthetic fixtures for the local portfolio demonstration.
+// Deterministic synthetic fixtures for the local demonstration.
 // Never use this data as market data.
 export const assets = [
   { symbol: 'BTC', name: 'Bitcoin', price: 68421.76, change: 2.41, volume: '28.4B', color: '#f59e0b' },

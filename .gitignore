@@ -1,0 +1,29 @@
+# Local secrets / configuration
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+# Generated files
+node_modules/
+dist/
+build/
+.wrangler/
+.vite/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.vs/
+.net/
+.idea/
+.DS_Store
+*.log
+*.sqlite
+*.sqlite3
+*.db
